@@ -3,25 +3,37 @@
 $pesan = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $nama = trim($_POST['nama'] ?? '');
+    $email = trim($_POST['email'] ?? '');
+    $password = $_POST['password'] ?? '';
 
-    if ($nama !== '') {
-        session_regenerate_id(true);
-        $_SESSION['login'] = true;
-        $_SESSION['nama'] = $nama;
-        $_SESSION['flash'] = 'Login berhasil.';
+    try {
+        $db = new Database();
+        $user = $db->findUserByEmail($email);
 
-        header('Location: ../artikel/index');
-        exit;
+        if ($user && password_verify($password, $user['password_hash'])) {
+            session_regenerate_id(true);
+
+            $_SESSION['user'] = [
+                'id' => (int) $user['id'],
+                'nama' => $user['nama'],
+                'email' => $user['email'],
+                'role' => $user['role']
+            ];
+
+            header('Location: /lab10_php_oop/dashboard/index');
+            exit;
+        }
+
+        $pesan = 'Email atau password salah.';
+    } catch (Throwable $e) {
+        error_log($e->getMessage());
+        $pesan = 'Terjadi kesalahan saat login.';
     }
-
-    $pesan = 'Nama wajib diisi.';
 }
 ?>
 
 <section class="form-box">
     <h2>Login</h2>
-    <p>Login sederhana untuk demonstrasi session praktikum.</p>
 
     <?php if ($pesan): ?>
         <p class="alert"><?= e($pesan) ?></p>
@@ -29,8 +41,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     <form method="post">
         <label>
-            Nama
-            <input name="nama" required>
+            Email
+            <input type="email" name="email" required>
+        </label>
+
+        <label>
+            Password
+            <input type="password" name="password" required>
         </label>
 
         <button type="submit">Login</button>
