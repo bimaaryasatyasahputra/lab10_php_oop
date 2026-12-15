@@ -100,3 +100,108 @@ Praktikum ini mengembangkan aplikasi Praktikum 10 dengan menambahkan autentikasi
 
 2. Kendala: Pengguna dengan role user dapat mencoba membuka halaman admin.  
    Solusi: Menambahkan pemeriksaan role menggunakan method requireRole().
+
+
+
+# Praktikum 12 - Integrasi API REST, JSON, Fetch, dan AJAX
+
+## Deskripsi
+Project ini merupakan pengembangan aplikasi CRUD Data Barang dengan menambahkan integrasi API REST menggunakan PHP, MySQL, JSON, dan JavaScript Fetch API.
+
+## Teknologi
+- PHP
+- MySQL
+- HTML
+- CSS
+- JavaScript
+- JSON
+- Fetch API
+- XAMPP
+
+## Instalasi
+1. Salin folder `lab10_php_oop` ke dalam folder `htdocs`.
+2. Jalankan Apache dan MySQL melalui XAMPP.
+3. Buka phpMyAdmin.
+4. Pastikan database `latihan1` sudah tersedia.
+5. Pastikan tabel `users`, `data_barang`, dan `artikel` sudah dibuat.
+6. Sesuaikan konfigurasi database pada file `config.php`.
+7. Buka aplikasi melalui browser:
+
+`http://localhost/lab10_php_oop/`
+
+## Struktur Folder
+```text
+lab10_php_oop/
+├── api/
+│   └── artikel.php
+├── assets/
+│   ├── css/
+│   └── js/
+│       └── artikel-api.js
+├── class/
+│   ├── Database.php
+│   ├── Form.php
+│   └── Auth.php
+├── config.php
+├── database.sql
+├── gambar/
+├── helpers/
+├── module/
+│   ├── artikel/
+│   │   ├── api-demo.php
+│   │   ├── index.php
+│   │   ├── tambah.php
+│   │   └── ubah.php
+│   ├── auth/
+│   ├── dashboard/
+│   ├── admin/
+│   └── user/
+├── template/
+├── .htaccess
+├── index.php
+└── README.md
+```
+
+## Fitur
+- CRUD Data Barang.
+- Registrasi dan login pengguna.
+- Manajemen sesi menggunakan PHP Session.
+- Proteksi halaman berdasarkan role pengguna.
+- API REST untuk data artikel.
+- Mengambil data artikel menggunakan GET.
+- Menambahkan artikel menggunakan POST.
+- Mengirim dan menerima data dalam format JSON.
+- Menampilkan artikel menggunakan JavaScript Fetch API.
+- Memperbarui tampilan artikel secara dinamis.
+- Validasi judul dan isi artikel.
+- Penyimpanan data menggunakan prepared statement.
+
+## Pengujian
+Pengujian dilakukan dengan mencoba:
+1. Mengakses endpoint API artikel.
+2. Mengambil data artikel menggunakan GET.
+3. Menambahkan artikel menggunakan POST.
+4. Memastikan artikel berhasil disimpan ke database.
+5. Menampilkan artikel pada halaman API Demo.
+6. Melakukan refresh halaman untuk memastikan data tetap tersimpan.
+7. Memastikan respons API berhasil ditampilkan dalam format JSON.
+
+## Database
+Nama database: `latihan1`
+
+Tabel yang digunakan:
+- `users`
+- `data_barang`
+- `artikel`
+
+Tabel `artikel` menyimpan data id, judul, isi, dan created_at.
+
+## Kesimpulan
+Praktikum ini berhasil menambahkan integrasi API REST pada aplikasi menggunakan PHP, MySQL, JSON, dan Fetch API. Data artikel dapat ditambahkan dan ditampilkan secara dinamis melalui API tanpa harus memuat ulang halaman secara manual.
+
+## Kendala dan Solusi
+1. Kendala: Data artikel belum muncul pada halaman API Demo.  
+   Solusi: Memeriksa endpoint API dan memastikan proses Fetch API berjalan dengan benar.
+
+2. Kendala: Data artikel tidak dapat disimpan.  
+   Solusi: Memeriksa koneksi database dan menggunakan prepared statement.

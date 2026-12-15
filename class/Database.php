@@ -162,6 +162,26 @@ public function registerUser($nama, $email, $passwordHash)
 
     return $stmt->execute();
 }
+    // Method tabel artikel
+    public function getAllArticles()
+    {
+        $result = $this->conn->query(
+            "SELECT id, judul, isi FROM artikel ORDER BY id DESC"
+        );
+
+        return $result->fetch_all(MYSQLI_ASSOC);
+    }
+
+    public function insertArticle($judul, $isi)
+    {
+        $stmt = $this->conn->prepare(
+            "INSERT INTO artikel (judul, isi) VALUES (?, ?)"
+        );
+
+        $stmt->bind_param("ss", $judul, $isi);
+
+        return $stmt->execute();
+    }
 
     public function close()
     {
