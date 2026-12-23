@@ -205,3 +205,54 @@ Praktikum ini berhasil menambahkan integrasi API REST pada aplikasi menggunakan 
 
 2. Kendala: Data artikel tidak dapat disimpan.  
    Solusi: Memeriksa koneksi database dan menggunakan prepared statement.
+
+
+## Praktikum 13 – Pagination dan AJAX
+
+### Deskripsi
+Praktikum ini merupakan pengembangan dari project PHP OOP dan Framework Modular. Fitur yang ditambahkan adalah pagination dan pencarian artikel menggunakan Fetch API (AJAX).
+
+### Fitur
+- Menampilkan daftar artikel.
+- Pagination dengan maksimal 10 artikel per halaman.
+- Pencarian artikel berdasarkan judul.
+- Pencarian tanpa reload halaman.
+- Menampilkan pesan jika data tidak ditemukan.
+- Menangani kegagalan request.
+
+### Teknologi
+- PHP
+- MySQL
+- JavaScript
+- HTML
+- Fetch API
+- XAMPP
+
+### File Tambahan
+- `api/artikel-list.php`
+- `assets/js/artikel-list.js`
+- `module/artikel/index.php`
+
+### Cara Menjalankan
+1. Jalankan Apache dan MySQL melalui XAMPP.
+2. Pastikan database sudah tersedia.
+3. Simpan project di folder `htdocs`.
+4. Buka browser.
+5. Akses `http://localhost/lab10_php_oop/`.
+
+### Endpoint API
+`/lab10_php_oop/api/artikel-list.php`
+
+Parameter:
+- `q` untuk kata kunci pencarian.
+- `page` untuk nomor halaman.
+
+### Penjelasan
+1. **LIMIT/OFFSET** digunakan untuk membatasi jumlah artikel yang ditampilkan setiap halaman dan menentukan posisi awal data.
+2. **Fetch API** digunakan untuk mengambil data artikel dari server tanpa memuat ulang seluruh halaman.
+3. **Debounce** digunakan untuk memberi jeda 350 milidetik setelah pengguna berhenti mengetik sebelum pencarian dijalankan.
+
+### Pengujian
+Pengujian dilakukan pada pagination, pencarian artikel, data kosong, perpindahan halaman, dan penanganan kegagalan request.
+
+Hasil pengujian AJ-01 sampai AJ-08 dilakukan sesuai modul Praktikum 13.

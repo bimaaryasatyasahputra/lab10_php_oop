@@ -183,6 +183,83 @@ public function registerUser($nama, $email, $passwordHash)
         return $stmt->execute();
     }
 
+    // Method pagination dan pencarian barang
+public function countBarang($keyword = "")
+{
+    $like = "%" . $keyword . "%";
+
+    $stmt = $this->conn->prepare(
+        "SELECT COUNT(*) AS total
+         FROM data_barang
+         WHERE nama LIKE ? OR kategori LIKE ?"
+    );
+
+    $stmt->bind_param("ss", $like, $like);
+    $stmt->execute();
+
+    $result = $stmt->get_result();
+    return (int) $result->fetch_assoc()["total"];
+}
+
+public function getBarangPage($keyword, $limit, $offset)
+{
+    $like = "%" . $keyword . "%";
+
+    $stmt = $this->conn->prepare(
+        "SELECT id_barang, kategori, nama, gambar,
+                harga_jual, stok
+         FROM data_barang
+         WHERE nama LIKE ? OR kategori LIKE ?
+         ORDER BY id_barang ASC
+         LIMIT ? OFFSET ?"
+    );
+
+    $stmt->bind_param(
+        "ssii",
+        $like,
+        $like,
+        $limit,
+        $offset
+    );
+
+    $stmt->execute();
+
+    return $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
+}
+
+public function countArtikel($keyword = "")
+{
+    $like = "%" . $keyword . "%";
+
+    $stmt = $this->conn->prepare(
+        "SELECT COUNT(*) AS total
+         FROM artikel
+         WHERE judul LIKE ?"
+    );
+
+    $stmt->bind_param("s", $like);
+    $stmt->execute();
+
+    return (int) $stmt->get_result()->fetch_assoc()["total"];
+}
+
+public function getArtikelPage($keyword, $limit, $offset)
+{
+    $like = "%" . $keyword . "%";
+
+    $stmt = $this->conn->prepare(
+        "SELECT id, judul, isi
+         FROM artikel
+         WHERE judul LIKE ?
+         ORDER BY id DESC
+         LIMIT ? OFFSET ?"
+    );
+
+    $stmt->bind_param("sii", $like, $limit, $offset);
+    $stmt->execute();
+
+    return $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
+}
     public function close()
     {
         $this->conn->close();
